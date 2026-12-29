@@ -1,0 +1,14 @@
+{
+  "name": "marketing-measurement-engineer-agent",
+  "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Use it to write a tracking plan, define real conversions, carry an asset code and click id from ad link to landing page to contact action, build a UTM matrix from your page routes, audit tags and exclusions and decide when a page may be called a lead source.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "marketing-measurement-engineer-agent",
+      "source": "./",
+      "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Use it to write a tracking plan, define real conversions, carry an asset code and click id from ad link to landing page to contact action, build a UTM matrix from your page routes, audit tags and exclusions and decide when a page may be called a lead source."
+    }
+  ]
+}
