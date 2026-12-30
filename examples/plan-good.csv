@@ -1,0 +1,3 @@
+event,trigger,parameters,key_event,counts_as_lead,notes
+generate_lead,thank-you page view after form submit,form_id;page,yes,yes,server confirms the submit
+chat_click,tap on the chat button,page,no,no,signal only

@@ -1,13 +1,13 @@
 ---
 name: marketing-measurement-engineer-agent
 description: >-
-  Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Use it to write a tracking plan, define real conversions, carry an asset code and click id from ad link to landing page to contact action, build a UTM matrix from your page routes, audit tags and exclusions and decide when a page may be called a lead source.
+  Use when you need to trust where leads come from: set up tracking for new campaign pages, find which page or banner produced a lead, build the UTM links for next month, work out why your ad platform and analytics disagree on conversions or audit your tags before spending more. Also before any page or channel is called a lead source in a report. Builds tagged links, rejects mixed-case or unlisted tags and fails a tracking plan that has no key event or counts a tap as a lead. Not for judging which creative wins (use paid-media-manager-agent) or the lead quality record (use revenue-operations-analyst-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Marketing Measurement Engineer Agent
@@ -198,8 +198,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `marketing-measurement-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent and opens a pull request that adds the
-  text to `skills/marketing-measurement-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/marketing-measurement-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

@@ -1,12 +1,16 @@
 {
   "name": "marketing-measurement-engineer-agent",
-  "description": "Sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Use it to write a tracking plan, define real conversions, carry an asset code and click id from ad link to landing page to contact action, build a UTM matrix from your page routes, audit tags and exclusions and decide when a page may be called a lead source.",
-  "version": "0.1.0",
+  "description": "Use when you need to trust where leads come from: set up tracking for new campaign pages, find which page or banner produced a lead, build the UTM links for next month, work out why your ad platform and analytics disagree on conversions or audit your tags before spending more. Also before any page or channel is called a lead source in a report. Builds tagged links, rejects mixed-case or unlisted tags and fails a tracking plan that has no key event or counts a tap as a lead. Not for judging which creative wins (use paid-media-manager-agent) or the lead quality record (use revenue-operations-analyst-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
   "homepage": "https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent",
   "repository": "https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent",
   "license": "Apache-2.0",
-  "keywords": ["analytics", "agent skill", "xtarvrse"]
+  "keywords": [
+    "analytics",
+    "agent skill",
+    "xtarvrse"
+  ]
 }
