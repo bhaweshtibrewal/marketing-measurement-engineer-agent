@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Marketing Measurement Engineer Agent
@@ -212,6 +212,8 @@ paths or secrets.
 - `references/audit-checklist.md`: the live page audit.
 - `references/worked-example.md`: an invented campaign from asset code to matched lead.
 - `scripts/utm_matrix.py`: link builder, link lint and plan check (standard library).
+  It does not see whether a link opens, whether an event really fires or a person's name in a tag.
+  It finds email addresses and phone numbers, not every kind of personal data.
 - `references/tracker-allowlist-test.md`: one allowlist file and a build test that fails on any stray tracking id.
 
 Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.

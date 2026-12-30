@@ -2,6 +2,17 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+- Fixed: a page link lost its parameters with no value (`?ref&id=5&a=` became `?id=5`). Every parameter is kept as you wrote it.
+- Fixed: an email address or a phone parameter in the page link was passed and would have gone to your analytics tool. No link is made now and the row is named.
+- Fixed: a campaign with a date (launch-2026-01-15) was refused as personal data.
+- Fixed: `account_opened` was called a tap. A form that is opened still is one.
+- Fixed: "maybe" in a yes or no column counted as no without a word. It is reported now, and yes, YES and x are read as yes.
+- Fixed: the same row twice gave the same link twice with no note.
+- Fixed: a file with no rows gave exit 0, and a missing file or column crashed the script or gave a list of wrong problems. Each is one error line and exit 2. A file saved by Excel as "CSV UTF-8" is read.
+- `SKILL.md` and the README now say what the script does not see.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

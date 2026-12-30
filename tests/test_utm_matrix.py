@@ -34,3 +34,68 @@ def test_plan_needs_key_event_and_no_tap_lead():
     assert len(probs) == 2
     good = "event,trigger,key_event,counts_as_lead\ngenerate_lead,thank-you page,yes,yes\nchat_click,tap,no,no\n"
     assert um.plan(good) == []
+
+
+# --- hard inputs that used to lose a parameter or pass with a problem --------------------------------------
+PLAN = "event,trigger,key_event,counts_as_lead\n"
+
+
+def cli(cmd, data, *args):
+    import contextlib, io, tempfile
+    out = io.StringIO()
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        p = pathlib.Path(d) / "x.csv"
+        if data is not None:
+            p.write_bytes(data if isinstance(data, bytes) else data.encode())
+        code = um.main([cmd, str(p), "--profile", str(p.parent / "none.md"), *args])
+    return code, out.getvalue()
+
+
+def test_a_date_is_not_a_phone_number():
+    links, probs = um.build(HEAD + "https://example.com/a,news,email,launch-2026-01-15,,\n")
+    assert probs == [] and "utm_campaign=launch-2026-01-15" in links[0]
+    phone = "+1 415-" + "555-0100"
+    assert any("personal data" in p for p in um.build(HEAD + f"https://example.com/a,news,email,launch,,{phone}\n")[1])
+
+
+def test_every_parameter_of_the_page_is_kept():
+    for base in ("https://example.com/p?ref&id=5&a=", "https://example.com/p?q=a%20b", "https://example.com/p?x=1&"):
+        links, probs = um.build(HEAD + base + ",news,email,spring,,\n")
+        assert probs == [] and links[0].startswith(base.strip("&") + "&utm_source=news"), links
+    assert um.build(HEAD + "https://example.com/p#top,news,email,spring,,\n")[0][0].endswith("utm_campaign=spring#top")
+
+
+def test_personal_data_in_the_page_link_is_found():
+    at = chr(64)
+    for base in (f"https://example.com/?email=a{at}b.com", "https://example.com/?u=a%40b.com", f"https://example.com/u/a{at}b.com", "https://example.com/?phone=555"):
+        links, probs = um.build(HEAD + base + ",news,email,spring,,\n")
+        assert links == [] and "personal data" in probs[0], (base, probs)
+    assert um.build(HEAD + "https://example.com/p?id=12345" + "67890,news,email,spring,,\n")[1] == []
+
+
+def test_opened_an_account_is_not_a_tap():
+    assert um.plan(PLAN + "account_opened,server confirms,yes,yes\n") == []
+    for event in ("form_open", "form_opened", "chatClick", "outbound_click", "onclick", "tap_call", "page_scroll", "view_item"):
+        assert any("looks like a tap" in p for p in um.plan(PLAN + f"{event},,yes,yes\n")), event
+
+
+def test_an_unknown_yes_or_no_is_reported_and_any_case_is_read():
+    assert um.plan(PLAN + "lead,thank-you page,YES,x\n") == []
+    probs = um.plan(PLAN + "lead,thank-you page,yes,yes\nchat,tap,no,maybe\n")
+    assert probs == ["'chat': counts_as_lead is 'maybe', write yes or no"], probs
+
+
+def test_the_same_row_twice_is_one_link():
+    row = "https://example.com/a,news,email,spring,,\n"
+    links, probs = um.build(HEAD + row + row)
+    assert len(links) == 1 and probs == ["line 3: the same link as line 2, printed once"]
+
+
+def test_files_with_no_rows_or_columns_are_errors_and_excel_files_are_read():
+    row = "https://example.com/a,news,email,spring,,\n"
+    for cmd, data in (("build", HEAD), ("plan", PLAN), ("build", ""), ("plan", "name\nx\n"), ("build", None)):
+        code, out = cli(cmd, data)
+        assert code == 2 and "error: " in out, (cmd, out)
+    for enc in ("utf-8-sig", "utf-16"):
+        assert cli("build", (HEAD + row).encode(enc))[0] == 0
+    assert cli("build", HEAD.upper() + row, "--media", "Email, cpc")[0] == 0
