@@ -1,6 +1,6 @@
 # Marketing Measurement Engineer Agent
 
-> Marketing Measurement Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Free under Apache-2.0.
+> Marketing Measurement Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See which post, ad or flyer brought each customer, on WhatsApp too. Ships a small script for your site that writes the source into every form and into the ready text of WhatsApp and mail links. It sends nothing, sets no cookie and stores nothing before a yes. Free under Apache-2.0.
 
 Marketing Measurement Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent. Apache-2.0. See NOTICE.
