@@ -2,6 +2,12 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- The page has a new title: "Marketing Measurement Engineer: know which marketing brings your customers". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.2
 
 - Fixed: the crew's hub refused v0.5.1, because two pages showed a live script tag. They name its attributes now. The whole line stands at the top of `where-from.js`, ready to copy. The file has not changed.
