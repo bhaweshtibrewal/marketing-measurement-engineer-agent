@@ -99,3 +99,26 @@ def test_files_with_no_rows_or_columns_are_errors_and_excel_files_are_read():
     for enc in ("utf-8-sig", "utf-16"):
         assert cli("build", (HEAD + row).encode(enc))[0] == 0
     assert cli("build", HEAD.upper() + row, "--media", "Email, cpc")[0] == 0
+
+
+def test_a_long_cell_is_not_slow():
+    import time
+    start = time.perf_counter()
+    for text in ("a" * 120_000, "a@" * 60_000, "https://a.com/" + "a" * 120_000):
+        um.build(HEAD + f"https://example.com/a,x,email,{text},,\n{text},x,email,y,,\n")
+    assert time.perf_counter() - start < 10, time.perf_counter() - start
+    assert um.personal("a" * 90 + chr(64) + "mail.example")
+
+
+def test_a_link_with_a_comma_stays_in_one_cell():
+    import contextlib
+    import csv
+    import io
+    import tempfile
+    out = io.StringIO()
+    with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(out):
+        p = pathlib.Path(d, "m.csv")
+        p.write_text(HEAD + '"https://a.com/?ids=1,2",x,email,y,,\nhttps://a.com/b,x,email,y,,\n')
+        assert um.main(["build", str(p), "--profile", d + "/none.md"]) == 0
+    rows = list(csv.reader(io.StringIO(out.getvalue())))
+    assert [len(r) for r in rows] == [1, 1, 1] and rows[1][0].startswith("https://a.com/?ids=1,2&") and rows[2] == ["https://a.com/b?utm_source=x&utm_medium=email&utm_campaign=y"], rows

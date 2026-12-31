@@ -2,6 +2,18 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+**Replace `where-from.js` on your site if you copied v0.5.0.**
+
+- Fixed: for a visitor who came through a tagged link, a mail link to `name+tag@` went to another address and a `wa.me/+49...` link lost its number. Only the text is changed now, never the address or the number.
+- Fixed: after `whereFrom.forget()` the forms on the open page still held the click id. The fields are emptied at once. The Ref line in a chat link stays until the next page.
+- Changed: `wf_landing` is only the first folder of the page. The whole path could hold a mail address or a secret code, although the file said such things were dropped.
+- Fixed: a crafted link could put a spreadsheet formula or invisible characters into your form. Both are taken out.
+- Fixed: a click id of digits only is dropped, because it could be a phone number.
+- Fixed: without tags the Ref line could end in the address of a foreign site, which a chat turns into a link. Its dots are hyphens now.
+- Fixed: `utm_matrix.py` took half a minute for one very long cell, and a link with a comma fell into two columns.
+
 ## v0.5.0
 
 - New: `assets/where-from.js` for your site. It writes the source of a visit into every form and into the ready text of WhatsApp and mail links. It sends nothing, sets no cookie and stores nothing before `whereFrom.allow()` is called.

@@ -13,7 +13,9 @@
  * default: nothing is stored until your banner calls whereFrom.allow(). Without a yes it works on the first page and forgets.
  * data-consent="not-needed" stores at once: only when somebody who may decide that has decided it. whereFrom.forget() clears it.
  *
- * Everybody can write into an address, so treat wf_* as a hint and never as proof. Text that looks like a mail address or a phone number is dropped.
+ * Everybody can write into an address, so treat wf_* as a hint and never as proof. Text that looks like a mail address or a phone number is dropped,
+ * and so are invisible characters and a sign that would start a formula in a spreadsheet. Of the page only the first folder is kept (/blog),
+ * because the rest of an address can hold a name or a secret code.
  */
 (function (root) {
   "use strict";
@@ -22,7 +24,8 @@
   var FIELDS = ["code", "source", "medium", "campaign", "content", "click_type", "click_id", "from_site", "landing"];
 
   function clean(v, max) {
-    v = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>"'`]/g, "").trim().slice(0, max || 80);
+    v = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff<>"'`]|\udb40[\udc00-\udfff]/g, "")
+      .replace(/^[\s=+\-@]+/, "").trim().slice(0, max || 80);
     var digits = v.replace(/\b(19|20)\d\d-\d\d-\d\d\b/g, "");
     return /[^\s@]+@[^\s@]+/.test(v) || /\+?\d(?:[\s().-]*\d){8,}/.test(digits) ? "" : v;
   }
@@ -37,15 +40,17 @@
     d.click_type = d.click_id = "";
     for (i = 0; i < CLICK.length && !d.click_id; i++) {
       r = q.get(CLICK[i]);
-      if (r && /^[\w.-]{6,300}$/.test(r)) { d.click_type = CLICK[i]; d.click_id = r; }
+      if (r && /^[\w.-]{6,300}$/.test(r) && /[a-z]/i.test(r)) { /* digits only could be a phone number */ d.click_type = CLICK[i]; d.click_id = r; }
     }
     d.from_site = "";
     try { r = new URL(referrer); if (r.hostname !== u.hostname) d.from_site = r.hostname.replace(/^www\./, ""); } catch (e) { /* no referrer */ }
-    d.landing = clean(u.pathname, 120);
+    try { d.landing = clean("/" + decodeURIComponent(u.pathname.split("/")[1]), 120); } catch (e) { d.landing = ""; }
     return FIELDS.some(function (k) { return k !== "landing" && d[k]; }) ? d : null;
   }
 
-  function ref(d) { return d ? d.code || [d.source, d.campaign].filter(Boolean).join("-").toLowerCase().replace(/[^a-z0-9_-]+/g, "-").slice(0, 40) || d.from_site : ""; }
+  function word(v) { return v.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").slice(0, 40); }
+  /* No dots: a chat would turn the name of a foreign site into a link. */
+  function ref(d) { return d ? d.code || word([d.source, d.campaign].filter(Boolean).join("-")) || word(d.from_site) : ""; }
 
   /* The same chat or mail link with the reference at the end of its ready text. Any other link comes back as it was. */
   function tag(href, r) {
@@ -53,11 +58,12 @@
     try { u = new URL(href); } catch (e) { return href; }
     if (!r) return href;
     if (/^https?:$/.test(u.protocol) && /^(wa\.me|(api|web)\.whatsapp\.com)$/.test(u.hostname)) key = "text";
-    else if (u.protocol === "mailto:") key = "body";
+    else if (u.protocol === "mailto:") { key = "body"; u.search = u.search.replace(/\+/g, "%2B"); } /* a plus in a mail link is a plus */
     else return href;
     old = (u.searchParams.get(key) || "").replace(/\s*\(?Ref: [\w.-]+\)?\s*$/, "");
     u.searchParams.set(key, (old ? old + "\n\n" : "") + "Ref: " + r);
-    return u.href.replace(/\+/g, "%20"); /* mail programs show a plus as a plus */
+    u.search = u.search.replace(/\+/g, "%20"); /* only the text, never the number or the address before the ? */
+    return u.href;
   }
 
   if (typeof module === "object" && module.exports) { module.exports = { read: read, ref: ref, tag: tag, clean: clean }; return; }
@@ -87,7 +93,10 @@
     data: function () { return now ? JSON.parse(JSON.stringify(now)) : null; },
     ref: function () { return ref(now); },
     allow: function () { may = true; store(now); },
-    forget: function () { may = false; store(null); },
+    forget: function () {
+      may = false; now = null; store(null);
+      [].forEach.call(doc.querySelectorAll('input[name^="wf_"]'), function (el) { if (FIELDS.indexOf(el.name.slice(3)) >= 0) el.value = ""; });
+    },
     refresh: all
   };
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", all); else all();

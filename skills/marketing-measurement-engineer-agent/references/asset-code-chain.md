@@ -28,6 +28,7 @@ Copy the file next to the site's other scripts and add one line before `</body>`
 | A WhatsApp or mail link | ends its ready text with `Ref: <code>` |
 | Your own code | can ask `whereFrom.data()` and `whereFrom.ref()` |
 
+- `wf_landing` is the first folder of the page, such as `/blog`. The rest of an address can hold a name or a secret code, so it is left out.
 - **A form service** (the form's `action` is another site): add `data-where-from` to the `<form>`. Without it nothing goes there. A form in
   a frame of another site cannot be filled: use the code in the link to it, or your own form.
 - **A form that your code sends with fetch:** put `...whereFrom.data()` into the body and save the fields in the table of the orders.

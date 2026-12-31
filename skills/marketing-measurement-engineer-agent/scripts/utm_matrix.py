@@ -22,7 +22,7 @@ MEDIA = {"cpc", "display", "paid_social", "social", "email", "referral", "affili
 FIELDS = ("source", "medium", "campaign", "content", "term")
 REQUIRED = ("source", "medium", "campaign")
 AT = chr(64)
-PII = re.compile(r"[^\s" + AT + r"]+" + AT + r"[^\s" + AT + r"]+\.[a-z]{2,}|\+?\d[\d\s-]{8,}\d", re.I)
+PII = re.compile(r"[^\s" + AT + r"]{1,64}" + AT + r"[^\s" + AT + r"]{1,255}\.[a-z]{2,}|\+?\d[\d\s-]{8,}\d", re.I)
 DATE = re.compile(r"(?<!\d)(?:19|20)\d\d-\d\d-\d\d(?!\d)")
 PERSON_KEYS = re.compile(r"(e-?mail|phone|mobile|tel|whatsapp)", re.I)
 SIGNAL = re.compile(r"click|scroll|view item|hover|\b(tap|taps|tapped|tapping|open|opens|opening)\b"
@@ -39,7 +39,7 @@ def personal(text):
 def personal_link(url):
     """An address anywhere in the link, or any value in a parameter named like email or phone."""
     query = parse_qsl(urlparse(url).query)
-    return bool(re.search(r"[^\s/?&=]+" + AT + r"[^\s/?&=]+\.[a-z]{2,}", unquote_plus(url.split("://", 1)[-1].split("/", 1)[-1]), re.I)
+    return bool(re.search(r"[^\s/?&=]{1,64}" + AT + r"[^\s/?&=]{1,255}\.[a-z]{2,}", unquote_plus(url.split("://", 1)[-1].split("/", 1)[-1]), re.I)
                 or any(PERSON_KEYS.fullmatch(k) for k, _ in query))
 
 
@@ -196,8 +196,7 @@ def main(argv):
         if a.cmd == "build":
             links, probs = build(text, {x.strip().lower() for x in a.media.split(",")} - {""} if a.media else MEDIA)
             print("link")
-            for link in links:
-                print(link)
+            csv.writer(sys.stdout, lineterminator="\n").writerows([link] for link in links)
         else:
             probs = plan(text)
             if not probs:
@@ -206,7 +205,7 @@ def main(argv):
         print(f"error: {a.csv}: {e}", file=sys.stderr)
         return 2
     for p in probs:
-        print(p, file=sys.stderr)
+        print("".join(c for c in " ".join(p.split()) if c.isprintable())[:500], file=sys.stderr)
     return 1 if probs else 0
 
 
