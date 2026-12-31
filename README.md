@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Marketing Measurement Engineer Agent: Sets up and checks campaign measurement so every lead can be traced to its source. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Marketing Measurement Engineer Agent: See which post, ad or flyer brought each customer, on WhatsApp too. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Marketing Measurement Engineer Agent: AI agent skill
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of utm_matrix.py: a plan with no key event that counts a chat tap as a lead fails, then a fixed plan passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the invented worked example: no order says where it came from, then a chat message arrives that ends with the flyer's code." width="100%"></picture></p>
 
 </div>
 
@@ -41,9 +41,17 @@ No analytics tool, no cookie, nothing is sent to anybody and nothing is stored b
 
 ## What it does
 
+<h3>What one order costs, by place</h3>
+
+<img align="right" src="assets/row-1.svg" alt="What one order costs, by place: quoted from the worked example" width="470">
+
+You count orders that arrived, not taps. Orders without a code get their own row.
+
+<br clear="all">
+
 <h3>Links that report the same way</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Links that report the same way: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="Links that report the same way: a captured run" width="470">
 
 It rejects a tag with capitals or an unlisted medium before the link goes out.
 
@@ -51,21 +59,13 @@ It rejects a tag with capitals or an unlisted medium before the link goes out.
 
 <h3>A tap is not a lead</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A tap is not a lead: a captured run" width="470">
+<img align="right" src="assets/row-3.svg" alt="A tap is not a lead: a captured run" width="470">
 
 The plan check fails when a click or tap is counted as a contact the business received.
 
 <br clear="all">
 
-<h3>Find which banner a lead came from</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Find which banner a lead came from: quoted from the worked example" width="470">
-
-Each asset gets a code that follows it from the banner to the lead record.
-
-<br clear="all">
-
-**What it won't do:** judging which creative wins (use the [Paid Media Manager Agent](https://github.com/bhaweshtibrewal/paid-media-manager-agent)) or the lead quality record (use the [Revenue Operations Analyst Agent](https://github.com/bhaweshtibrewal/revenue-operations-analyst-agent)).
+**What it won't do:** judging which creative wins (use the [Paid Media Manager Agent](https://github.com/bhaweshtibrewal/paid-media-manager-agent)) or events inside the product (use the [Product Analyst Agent](https://github.com/bhaweshtibrewal/product-analyst-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -89,18 +89,11 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent
 cd marketing-measurement-engineer-agent/examples
-python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py plan plan-bad.csv
-python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py plan plan-good.csv
 python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py build matrix.csv
+python3 ../skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py plan plan-bad.csv
 ```
 
 </details>
-
-## What the script does not see
-
-`where-from.js` knows the address a visitor came in on, nothing else. People can delete the Ref line or change the address, so it is a hint
-and no proof. A form in a frame of another site cannot be filled. `utm_matrix.py` does not see whether a link opens or an event fires.
-It finds mail addresses and phone numbers, not every kind of personal data.
 
 ## Quick install
 
@@ -335,6 +328,17 @@ pip install skills-ref && agentskills validate skills/marketing-measurement-engi
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the script does not see
+
+`where-from.js` knows the address a visitor came in on, nothing else. People can delete the Ref line or change the address, so it is a hint
+and no proof. A form in a frame of another site cannot be filled. `utm_matrix.py` does not see whether a link opens or an event fires.
+It finds mail addresses and phone numbers, not every kind of personal data.
 
 </details>
 
