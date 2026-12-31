@@ -2,6 +2,13 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `assets/where-from.js` for your site. It writes the source of a visit into every form and into the ready text of WhatsApp and mail links. It sends nothing, sets no cookie and stores nothing before `whereFrom.allow()` is called.
+- New: `assets/test-page.html` shows 8 checks of the script in your browser. Tests run in node.
+- New: `references/asset-code-chain.md` covers form services, forms sent by code, several pages before the form and the GA4 parameter, with links and dates.
+- Changed: `SKILL.md` is three steps for one person. The set-up asks 3 questions.
+
 ## v0.4.1
 
 - Fixed: a page link lost its parameters with no value (`?ref&id=5&a=` became `?id=5`). Every parameter is kept as you wrote it.
