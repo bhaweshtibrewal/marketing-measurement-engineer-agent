@@ -19,13 +19,13 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Marketing Measurement Engineer Agent** is a free, open-source AI agent skill. It sets up and checks campaign measurement so every lead can be traced to its source. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Marketing Measurement Engineer Agent** is a free, open-source AI agent skill. It makes sure that every order, form and chat says which post, ad or flyer brought it, so you can stop paying for what does not work. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 **An order comes in on WhatsApp. Was it the flyer, the reel or the ad you paid for?** Give each place its own link and add one line
 to your site:
 
 ```html
-<script src="/where-from.js" data-consent="wait"></script>
+<script src='/where-from.js' data-consent="wait"></script>
 ```
 
 From then on the customer's message ends with the answer and every form carries it in hidden fields:
@@ -174,6 +174,8 @@ The skill loads when a request looks like one of these:
 ## Example prompts
 
 ```text
+Orders come in by form and by WhatsApp. Which of my posts, ads and flyers brought them? I work alone.
+
 We run search and social ads to four landing pages and leads arrive through a form and a chat button. Write the
 tracking plan, build our campaign links for next month and tell me what to fix before we call any page a lead source.
 
@@ -223,7 +225,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Marketing Measurement Engineer Agent?
 
-Marketing Measurement Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It sets up and checks campaign measurement so every lead can be traced to its source.
+Marketing Measurement Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It makes sure that every order, form and chat says which post, ad or flyer brought it, so you can stop paying for what does not work.
 
 ### Is Marketing Measurement Engineer Agent a Claude skill?
 
