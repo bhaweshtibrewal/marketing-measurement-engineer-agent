@@ -25,7 +25,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 to your site, a script tag with these attributes. The whole line stands at the top of `where-from.js`, ready to copy:
 
 ```text
-src="/where-from.js" data-consent="wait" defer
+src='/where-from.js' data-consent="wait" defer
 ```
 
 From then on the customer's message ends with the answer and every form carries it in hidden fields:
