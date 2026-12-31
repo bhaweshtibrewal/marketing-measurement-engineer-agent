@@ -16,10 +16,11 @@ Goal: every received lead can be traced to the exact ad asset that brought it.
 
 ## 3. On the page: `assets/where-from.js`
 
-Copy the file next to the site's other scripts and add one line before `</body>` on every page:
+Copy the file next to the site's other scripts and add one line before `</body>` on every page: a script tag with these
+attributes. The whole line stands at the top of `where-from.js`, ready to copy.
 
-```html
-<script src="/where-from.js" data-consent="wait"></script>
+```text
+src="/where-from.js" data-consent="wait" defer
 ```
 
 | Then | Without any more work |

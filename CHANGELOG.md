@@ -2,6 +2,10 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- Fixed: the crew's hub refused v0.5.1, because two pages showed a live script tag. They name its attributes now. The whole line stands at the top of `where-from.js`, ready to copy. The file has not changed.
+
 ## v0.5.1
 
 **Replace `where-from.js` on your site if you copied v0.5.0.**

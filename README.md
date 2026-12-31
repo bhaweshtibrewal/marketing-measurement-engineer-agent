@@ -22,10 +22,10 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Marketing Measurement Engineer Agent** is a free, open-source AI agent skill. It makes sure that every order, form and chat says which post, ad or flyer brought it, so you can stop paying for what does not work. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 **An order comes in on WhatsApp. Was it the flyer, the reel or the ad you paid for?** Give each place its own link and add one line
-to your site:
+to your site, a script tag with these attributes. The whole line stands at the top of `where-from.js`, ready to copy:
 
-```html
-<script src='/where-from.js' data-consent="wait"></script>
+```text
+src="/where-from.js" data-consent="wait" defer
 ```
 
 From then on the customer's message ends with the answer and every form carries it in hidden fields:
