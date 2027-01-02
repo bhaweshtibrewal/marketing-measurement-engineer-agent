@@ -1,5 +1,5 @@
 {
-  "description": "Marketing Measurement Engineer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Apache-2.0.",
+  "description": "Marketing Measurement Engineer Agent: a free, open-source AI agent skill for any AI assistant or agent. It sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/marketing-measurement-engineer-agent/",
   "topics": [
     "marketing-analytics",
@@ -12,16 +12,13 @@
     "marketing",
     "event-tracking",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }

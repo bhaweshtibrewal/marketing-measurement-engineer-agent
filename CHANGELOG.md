@@ -2,6 +2,11 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- The public text no longer names specific AI tools: it says any AI assistant or agent.
+- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.
+
 ## v0.5.3
 
 - The page has a new title: "Marketing Measurement Engineer: know which marketing brings your customers". What it runs in stands in the first line under it.
