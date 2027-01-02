@@ -1,7 +1,7 @@
 {
   "name": "marketing-measurement-engineer-agent",
   "description": "Use when you want to know where leads come from: \"which post brought this customer\", \"did the ad pay\", \"how do I track WhatsApp leads\", UTM links, a QR code on a flyer, GA4 events, a tracking plan or a tag audit before you spend more. Also for an ad platform and analytics that disagree. Ships a small script for your site that writes the source into every form and into the ready text of WhatsApp and mail links. It sends nothing, sets no cookie and stores nothing before a yes. Also builds and lints links from one table, checks that no tap counts as a lead and fails a build on a tracking id of another site. Not for judging which creative wins (use paid-media-manager-agent) or events inside the product (use product-analyst-agent).",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

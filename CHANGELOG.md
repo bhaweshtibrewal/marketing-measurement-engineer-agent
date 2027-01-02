@@ -2,6 +2,10 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.6
+
+- Fixed: a saved answer from `.crew/` won over an option that you typed in its short form. Typing the start of an option now counts the same as typing it in full.
+
 ## v0.5.5
 
 - `where-from.js` keeps the code of the post or ad when the visitor comes back from a payment or sign-in page. Before, the name of that page replaced it.
