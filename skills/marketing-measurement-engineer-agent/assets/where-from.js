@@ -87,7 +87,10 @@
     [].forEach.call(doc.forms, fill);
     [].forEach.call(doc.querySelectorAll('a[href*="wa.me/"],a[href*="whatsapp.com/"],a[href^="mailto:"]'), function (a) { var n = tag(a.href, r); if (n !== a.href) a.href = n; });
   }
-  now = read(root.location.href, doc.referrer) || stored();
+  var first = stored();
+  now = read(root.location.href, doc.referrer);
+  /* Back from a payment or sign-in page: the other site alone does not replace the post, ad or QR code of this visit. */
+  if (first && !(now && ["code", "source", "medium", "campaign", "content", "click_id"].some(function (k) { return now[k]; }))) now = first;
   if (may) store(now);
   root.whereFrom = {
     data: function () { return now ? JSON.parse(JSON.stringify(now)) : null; },

@@ -2,6 +2,12 @@
 
 All notable changes to Marketing Measurement Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+- `where-from.js` keeps the code of the post or ad when the visitor comes back from a payment or sign-in page. Before, the name of that page replaced it.
+- `utm_matrix.py build` names a page link that holds a space or has no site in it. Before, it printed a link that breaks when it is posted.
+- `utm_matrix.py plan` fails when no event counts as a lead, as the skill says. Before, it said "plan ok".
+
 ## v0.5.4
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

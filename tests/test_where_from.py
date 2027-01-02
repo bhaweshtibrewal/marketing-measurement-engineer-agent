@@ -103,3 +103,18 @@ on.submit({target:form});out.push(id(),window.whereFrom.data(),Object.keys(kept)
     r = subprocess.run([NODE, "-e", page, str(JS)], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout) == ["ABCDEFGH123", 1, "", None, 0], r.stdout
+
+
+def test_a_way_back_from_a_payment_page_keeps_the_first_code():
+    if skipped():
+        return
+    visit = """
+const fs=require('fs'),vm=require('vm'),kept={};
+function page(href,referrer){const window={location:{href,hostname:new URL(href).hostname},sessionStorage:{setItem:(k,v)=>kept[k]=v,removeItem:k=>delete kept[k],getItem:k=>kept[k]||null}};
+ window.document={currentScript:{getAttribute:()=>'not-needed'},referrer,readyState:'complete',forms:[],createElement:()=>({}),querySelectorAll:()=>[],addEventListener:()=>{}};
+ vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window,URL,globalThis:window});return window.whereFrom.ref();}
+console.log(JSON.stringify([page('https://a.example/?utm_source=ig&utm_content=reel-3','https://instagram.example/'),page('https://a.example/book','https://a.example/'),
+ page('https://a.example/thanks','https://pay.example/x'),page('https://a.example/?utm_content=ad-9','https://x.example/')]));"""
+    r = subprocess.run([NODE, "-e", visit, str(JS)], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == ["reel-3", "reel-3", "reel-3", "ad-9"], r.stdout

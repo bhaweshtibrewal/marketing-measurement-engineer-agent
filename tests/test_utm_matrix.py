@@ -122,3 +122,15 @@ def test_a_link_with_a_comma_stays_in_one_cell():
         assert um.main(["build", str(p), "--profile", d + "/none.md"]) == 0
     rows = list(csv.reader(io.StringIO(out.getvalue())))
     assert [len(r) for r in rows] == [1, 1, 1] and rows[1][0].startswith("https://a.com/?ids=1,2&") and rows[2] == ["https://a.com/b?utm_source=x&utm_medium=email&utm_campaign=y"], rows
+
+
+def test_a_page_link_with_a_space_or_no_site_is_not_printed():
+    for base in ("https://example.com/spring offer", "https:///offer"):
+        links, probs = um.build(HEAD + base + ",news,email,spring,,\n")
+        assert links == [] and "base_url" in probs[0], (base, links, probs)
+    assert um.build(HEAD + "https://example.com/spring%20offer,news,email,spring,,\n")[1] == []
+
+
+def test_a_plan_where_nothing_counts_as_a_lead_fails():
+    probs = um.plan(PLAN + "newsletter_signup,server confirms,yes,no\nchat_click,tap,no,no\n")
+    assert len(probs) == 1 and "no event counts as a lead" in probs[0], probs

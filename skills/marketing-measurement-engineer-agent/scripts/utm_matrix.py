@@ -64,11 +64,13 @@ def lint_row(row, media=MEDIA):
     if m and m not in media:
         probs.append(f"medium '{m}' is not in the agreed list")
     base = (row.get("base_url") or "").strip()
-    if not base.startswith(("https://", "http://")):
+    if not base.startswith(("https://", "http://")) or not urlparse(base).netloc:
         probs.append("base_url must be an absolute link")
     else:
         if any(k.lower().startswith("utm_") for k, _ in parse_qsl(urlparse(base).query, keep_blank_values=True)):
             probs.append("base_url already carries utm tags")
+        if re.search(r"\s", base):
+            probs.append("base_url holds a space, and the link would end there: write %20")
         if personal_link(base):
             probs.append("base_url looks like it holds personal data, and the analytics tool would store it")
     if row.get(None):
@@ -115,6 +117,8 @@ def plan(text):
              if (r.get(k) or "").strip().lower() not in YES + NO]
     if not any(yes(r, "key_event") for r in rows):
         probs.append("no key event: no page can be called a lead source yet")
+    if not any(yes(r, "counts_as_lead") for r in rows):
+        probs.append("no event counts as a lead: say yes for the message or form that arrived")
     for r in rows:
         if yes(r, "counts_as_lead") and signal((r.get("event") or "") + " " + (r.get("trigger") or "")):
             probs.append(f"'{r.get('event')}' looks like a tap or click but counts as a lead")
